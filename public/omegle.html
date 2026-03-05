@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ChatConnect - Random Chat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+    <!-- This screen shows before a chat starts -->
+    <div class="omegle-start-screen" id="startScreen">
+        <h1>Random Chat</h1>
+        <p>Click the button to find a random stranger to chat with.</p>
+        <div class="omegle-controls">
+            <button class="omegle-button" id="startChatButton">
+                <i class="fa-solid fa-play"></i>
+                <span>Start Chat</span>
+            </button>
+        </div>
+        <a href="index.html" style="margin-top: 20px; color: var(--text-secondary); text-decoration: none;">&larr; Back to Dashboard</a>
+    </div>
+
+    <!-- This is the main chat view, hidden initially -->
+    <div class="chat-view hidden" id="chatView">
+        <header class="chat-header-bar">
+            <button class="back-button" id="logoutButton" title="Logout">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            </button>
+            <div class="chat-partner-info">
+                <h1 id="partnerUsername">Connecting...</h1>
+            </div>
+            <div class="chat-actions" style="display: flex; gap: 8px;">
+                <button class="action-button" id="skipButton" title="Skip Partner">
+                    <i class="fa-solid fa-forward-step"></i>
+                </button>
+                <button class="action-button" id="friendRequestBtn" title="Add Friend">
+                    <i class="fa-solid fa-user-plus"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="chat-messages-area" id="chatMessages">
+            <!-- Messages will be appended here -->
+        </main>
+
+        <footer class="chat-input-bar">
+            <input type="text" id="messageInput" placeholder="Type a message" autocomplete="off" autocorrect="off" spellcheck="false">
+            <button class="send-button" id="sendButton" title="Send Message">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </footer>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="api.js"></script>
+    <script src="omegle.js"></script>
+</body>
+</html> 

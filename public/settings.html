@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatConnect - Settings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <div class="settings-container">
+        <header class="settings-header">
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+            <h1>Settings</h1>
+        </header>
+
+        <main class="settings-content">
+            <!-- Profile Settings -->
+            <div class="card">
+                <h2><i class="fa-solid fa-user-pen"></i> Profile Settings</h2>
+                <form id="profileSettingsForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Enter new username">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter new email">
+                    </div>
+                    <button type="submit" class="button">Save Profile</button>
+                </form>
+            </div>
+
+            <!-- Security Settings -->
+            <div class="card">
+                <h2><i class="fa-solid fa-shield-halved"></i> Security</h2>
+                <form id="passwordSettingsForm">
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password</label>
+                        <input type="password" id="currentPassword" name="currentPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" name="newPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm New Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    </div>
+                    <button type="submit" class="button">Change Password</button>
+                </form>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="card danger-zone">
+                <h2><i class="fa-solid fa-triangle-exclamation"></i> Danger Zone</h2>
+                <p>These actions are irreversible. Please be certain.</p>
+                <button class="button danger-button" id="deleteAccountButton">Delete My Account</button>
+            </div>
+        </main>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="api.js"></script>
+    <script src="settings.js"></script>
+</body>
+</html> 

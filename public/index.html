@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MatchingHub - Connect and Chat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+    <div class="container">
+        <header class="landing-header">
+            <a href="/" class="logo">
+                <i class="fa-solid fa-comments"></i>
+                <span>MatchingHub</span>
+            </a>
+            <nav class="main-nav">
+                <a href="friends.html">Friends</a>
+                <a href="requests.html">Friend Requests</a>
+                <a href="#">Favorites</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+            <div class="header-actions">
+                <div class="online-status">
+                    <div class="dot"></div>
+                    <span id="onlineCount">1 online</span>
+                </div>
+                <a href="login.html" class="login-btn">Login</a>
+            </div>
+        </header>
+
+        <main class="hero-section">
+            <div class="hero-text">
+                <h1 class="hero-headline">
+                    Connect with friends, <span class="highlight">Make matches!</span>
+                </h1>
+                <p class="hero-subheadline">
+                    Experience a modern matching platform to find friends, connect with people, and chat with others from all over the world!
+                </p>
+                <a href="omegle.html" class="start-matching-btn">
+                    <i class="fa-regular fa-comment-dots"></i>
+                    <span>Start Matching</span>
+                </a>
+            </div>
+            <div class="hero-image">
+                <span>💕</span>
+            </div>
+        </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        // Simple script for online count, can be expanded
+        const socket = io();
+        const onlineCountEl = document.getElementById('onlineCount');
+        
+        socket.on('connect', () => {
+            // No need to register a user ID on the landing page
+        });
+
+        socket.on('updateOnlineCount', (count) => {
+            if (onlineCountEl) {
+                onlineCountEl.textContent = `${count} online`;
+            }
+        });
+
+        // Check if user is already logged in
+        const token = localStorage.getItem('token');
+        if (token) {
+            // If logged in, maybe you want to change the "Login" button to a "Dashboard" button
+            const loginBtn = document.querySelector('.login-btn');
+            if(loginBtn) {
+                loginBtn.textContent = 'Dashboard';
+                loginBtn.href = 'index.html'; // Go to dashboard
+            }
+        }
+    </script>
+</body>
+</html> 

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MatchingHub - Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-card">
+            <div class="header">
+                <div class="logo">
+                    <span class="logo-icon">💬</span>
+                    <h1>MatchingHub</h1>
+                </div>
+                <p class="subtitle">Connect with people instantly</p>
+            </div>
+            
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="username">Email</label>
+                    <input type="email" id="email" name="username" placeholder="Enter your Email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="remember">
+                        Remember me
+                    </label>
+
+                </div>
+                
+                <button type="submit" class="login-btn" id="sendButton">Sign In</button>
+            </form>
+            
+            <div class="footer">
+                <p>Don't have an account? <a href="register.html" class="signup-link">Register</a></p>
+            </div>
+        </div>
+    </div>
+    <script src="auth.js"></script> 
+</body>
+</html>

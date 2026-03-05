@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mountain Signup</title>
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+    <!-- Mountain Background -->
+    <div class="mountain-container">
+        <div class="mountain-layer mountain-1"></div>
+        <div class="mountain-layer mountain-2"></div>
+        <div class="mountain-layer mountain-3"></div>
+        <div class="forest"></div>
+    </div>
+
+    <!-- Flying Birds -->
+    <div class="birds">
+        <div class="bird"></div>
+        <div class="bird"></div>
+        <div class="bird"></div>
+    </div>
+
+    <!-- Signup Form -->
+    <div class="signup-container">
+        <div class="signup-card">
+            <h1 class="signup-title">Sign Up</h1>
+            <form id="registerForm">
+                <div class="form-group">
+                    <div class="icon user-icon"></div>
+                    <input type="text" id="username" placeholder="Username" required>
+                    <div class="error-message" id="usernameError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="icon email-icon"></div>
+                    <input type="email" id="email" placeholder="Email Address" required>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="icon lock-icon"></div>
+                    <input type="password" id="password" placeholder="Password" required>
+                    <div class="password-strength" id="passwordStrength"></div>
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="ageVerification" required>
+                        <label for="ageVerification">
+                            I confirm that I am 18 years of age or older
+                        </label>
+                    </div>
+                    <div class="error-message" id="ageError"></div>
+
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="privacyPolicy" required>
+                        <label for="privacyPolicy">
+                            I agree to the  <a href="terms.html" onclick="showTerms()">Terms of Service</a>
+                        </label>
+                    </div>
+                    <div class="error-message" id="privacyError"></div>
+                </div>
+                
+                <button type="submit" class="signup-btn" id="signupBtn">Create Account</button>
+                
+                <div class="login-link">
+                    Already have an account? <a href="login.html">Sign In</a>
+                </div>
+            </form>
+        </div>
+    </div>
+   <script src="auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MatchingHub - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="logo">
+                <i class="fa-regular fa-comment-dots"></i>
+                <h1>MatchingHub</h1>
+            </div>
+            <div class="header-menu">
+                <div class="online-users">
+                    <i class="fa-solid fa-circle"></i>
+                    <span>1,247 online</span>
+                </div>
+                <div class="notification-wrapper">
+                    <button class="icon-button" id="notificationButton">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="notification-badge" style="display: none;">0</span>
+                    </button>
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                        </div>
+                        <ul id="notificationList">
+                            <li class="no-notifications">No new notifications</li>
+                        </ul>
+                    </div>
+                </div>
+                <a href="settings.html" class="icon-button"><i class="fa-solid fa-gear"></i></a>
+                <button class="icon-button" id="logoutButton"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            <div class="grid-col-span-2">
+                <div class="card-row">
+                    <div class="card">
+                        <div class="card-icon purple"><i class="fa-solid fa-shuffle"></i></div>
+                        <h2>Random Chat</h2>
+                        <p>Get matched with someone new instantly</p>
+                        <a href="omegle.html" class="button purple-button">Start Random Chat</a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon blue"><i class="fa-solid fa-users"></i></div>
+                        <h2>Friends</h2>
+                        <p>Chat with your friends and see who's online</p>
+                        <a href="friends.html" class="button">View Friends</a>
+                    </div>
+                </div>
+                <div class="card recent-chats-card">
+                    <h2>Recent Chats</h2>
+                    <p>Continue your conversations</p>
+                    <ul class="recent-chats-list">
+                        <li>
+                            <img src="https://static.vecteezy.com/system/resources/thumbnails/005/544/708/small_2x/profile-icon-design-free-vector.jpg" alt="Alex Johnson">
+                            <div class="chat-info">
+                                <h3>Alex Johnson</h3>
+                                <p>Hey! How are you doing?</p>
+                            </div>
+                            <span class="chat-time">2m ago</span>
+                        </li>
+                        <li>
+                            <img src="https://static.vecteezy.com/system/resources/thumbnails/005/544/708/small_2x/profile-icon-design-free-vector.jpg" alt="Sarah Chen">
+                            <div class="chat-info">
+                                <h3>Sarah Chen</h3>
+                                <p>Thanks for the chat yesterday!</p>
+                            </div>
+                            <span class="chat-time">1h ago</span>
+                        </li>
+                        <li>
+                             <img src="https://static.vecteezy.com/system/resources/thumbnails/005/544/708/small_2x/profile-icon-design-free-vector.jpg" alt="Mike Rodriguez">
+                            <div class="chat-info">
+                                <h3>Mike Rodriguez</h3>
+                                <p>See you later!</p>
+                            </div>
+                             <span class="chat-time">3h ago</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="grid-col-span-1">
+                <div class="card profile-card">
+                    <h2 id="profileUsername">John Doe</h2>
+                    <p id="profileUserHandle">@johndoe</p>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <span class="stat-number purple" id="chatCount">127</span>
+                            <span class="stat-label">Chats</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number blue" id="friendCount">43</span>
+                            <span class="stat-label">Friends</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card quick-actions-card">
+                    <h2>Quick Actions</h2>
+                    <a href="requests.html" class="quick-action">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>Friend Requests</span>
+                        <span class="badge" id="friendRequestCount">3</span>
+                    </a>
+                    <div class="quick-action">
+                        <i class="fa-regular fa-heart"></i>
+                        <span>Favorites</span>
+                    </div>
+                    <a href="settings.html" class="quick-action">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="notification-backdrop" id="notificationBackdrop"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="api.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html> 

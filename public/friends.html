@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MatchingHub - Friends</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="friends-chat.css">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Left Panel: List of friends -->
+        <div class="left-panel" id="leftPanel">
+            <header class="panel-header">
+                <h1>Chats</h1>
+                <button class="icon-button" id="backToDashboard"><i class="fa-solid fa-arrow-left"></i></button>
+            </header>
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search or start a new chat">
+                </div>
+            </div>
+            <div class="friends-list" id="friendsList">
+                <!-- Friend items will be populated by JS -->
+            </div>
+        </div>
+
+        <!-- Right Panel: Chat area or placeholder -->
+        <div class="right-panel" id="rightPanel">
+            <!-- Initial placeholder -->
+            <div class="placeholder" id="placeholder">
+                <i class="fa-regular fa-message"></i>
+                <h2>MatchingHub for Web</h2>
+                <p>Select a chat to start messaging. Your conversations are end-to-end encrypted.</p>
+            </div>
+
+            <!-- Chat view (hidden by default) -->
+            <div class="chat-view hidden" id="chatView">
+                <header class="chat-header-bar">
+                     <button class="back-button" id="backToFriendsList"><i class="fa-solid fa-arrow-left"></i></button>
+                    <div class="chat-partner-info">
+                        <h1 id="chatPartnerName"></h1>
+                    </div>
+                </header>
+                <main class="chat-messages-area" id="chatMessages"></main>
+                <footer class="chat-input-bar">
+                    <input type="text" id="messageInput" placeholder="Type a message" autocomplete="off" autocorrect="off" spellcheck="false">
+                    <button class="send-button" id="sendButton">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="api.js"></script>
+    <script src="friends-app.js"></script>
+</body>
+</html> 

@@ -1,0 +1,377 @@
+/* Chitchat-inspired modern chat UI */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #4f2c8c 0%, #6a82fb 100%);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-container {
+    width: 100%;
+    max-width: 420px;
+    min-height: 600px;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.10);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+.chat-header {
+    padding: 28px 28px 16px 28px;
+    background: #fff;
+    color: #2d2e32;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 2px 8px rgba(79, 140, 255, 0.04);
+    border-bottom: 1.5px solid #f0f1f6;
+}
+
+.chat-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+    color: #3a3b3f;
+}
+
+.user-info {
+    font-size: 1rem;
+    opacity: 0.95;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logout-button {
+    background: #f6f7fb;
+    color: #4f8cff;
+    border: none;
+    border-radius: 16px;
+    padding: 6px 16px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-left: auto;
+    transition: background 0.2s, color 0.2s;
+}
+.logout-button:hover {
+    background: #e3f0ff;
+    color: #1a5fff;
+}
+
+.omegle-controls {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    padding: 18px 24px 0 24px;
+}
+
+#startChatButton, #skipButton {
+    background: linear-gradient(90deg, #6a82fb 0%, #4f8cff 100%);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 32px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(79, 140, 255, 0.08);
+    transition: background 0.2s, transform 0.1s;
+}
+#startChatButton:hover, #skipButton:hover {
+    background: linear-gradient(90deg, #4f8cff 0%, #6a82fb 100%);
+    transform: translateY(-2px) scale(1.03);
+}
+
+#waitingMessage {
+    color: #4f8cff;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin: 32px 0 0 0;
+    letter-spacing: 0.5px;
+    animation: pulse 1.2s infinite alternate;
+}
+@keyframes pulse {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 24px 12px 12px 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: #f6f7fb;
+    min-height: 200px;
+    max-height: 350px;
+    border-radius: 8px;
+    margin: 0 8px;
+}
+
+.message {
+    display: flex;
+    flex-direction: column;
+    max-width: 80%;
+    word-break: break-word;
+    position: relative;
+}
+
+.sent {
+    align-self: flex-end;
+    text-align: right;
+}
+
+.received {
+    align-self: flex-start;
+    text-align: left;
+}
+
+.message-info {
+    font-size: 0.82rem;
+    color: #a0a4b8;
+    margin-bottom: 2px;
+    font-weight: 500;
+}
+
+.sent .message-content {
+    background: linear-gradient(90deg, #6a82fb 0%, #4f8cff 100%);
+    color: #fff;
+    border-radius: 20px 20px 6px 20px;
+    padding: 12px 18px;
+    font-size: 1.08rem;
+    box-shadow: 0 2px 8px rgba(79, 140, 255, 0.08);
+}
+
+.received .message-content {
+    background: #f0f1f6;
+    color: #2d2e32;
+    border-radius: 20px 20px 20px 6px;
+    padding: 12px 18px;
+    font-size: 1.08rem;
+    box-shadow: 0 2px 8px rgba(79, 140, 255, 0.04);
+}
+
+/* Floating send button for mobile */
+.chat-input {
+    padding: 18px 18px 18px 12px;
+    background: #fff;
+    border-radius: 0 0 24px 24px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    box-shadow: 0 -2px 8px rgba(79, 140, 255, 0.04);
+    position: relative;
+}
+
+#messageInput {
+    flex: 1;
+    padding: 14px 16px;
+    border: 1.5px solid #e0e3eb;
+    border-radius: 20px;
+    font-size: 1.08rem;
+    outline: none;
+    background: #f6f7fb;
+    transition: border 0.2s;
+}
+#messageInput:focus {
+    border: 1.5px solid #6a82fb;
+}
+
+#sendButton {
+    padding: 12px 22px;
+    background: linear-gradient(90deg, #6a82fb 0%, #4f8cff 100%);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    font-size: 1.08rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 2px 8px rgba(79, 140, 255, 0.08);
+}
+#sendButton:hover {
+    background: linear-gradient(90deg, #4f8cff 0%, #6a82fb 100%);
+    transform: translateY(-2px) scale(1.03);
+}
+
+@media (max-width: 600px) {
+    .chat-container {
+        width: 100vw;
+        min-height: 100vh;
+        max-width: 100vw;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .chat-header {
+        border-radius: 0;
+        padding: 18px 10px 10px 10px;
+    }
+    .omegle-controls {
+        padding: 12px 4px 0 4px;
+    }
+    .chat-messages {
+        padding: 10px 2px 8px 2px;
+        margin: 0 1px;
+        min-height: 120px;
+        max-height: 220px;
+    }
+    .chat-input {
+        padding: 10px 4px;
+        border-radius: 0 0 16px 16px;
+    }
+}
+
+/* --- Homepage & Navbar Styles --- */
+.navbar {
+    width: 100%;
+    background: #2d1856;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2.5rem;
+    height: 70px;
+    box-sizing: border-box;
+    border-radius: 0 0 16px 16px;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #fff;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-right: 0.5rem;
+    transition: color 0.2s;
+}
+.nav-link:hover {
+    color: #b39ddb;
+}
+
+.user-icon {
+    background: #432c7a;
+    border-radius: 50%;
+    padding: 0.5rem 0.6rem;
+    display: flex;
+    align-items: center;
+    font-size: 1.3rem;
+    color: #fff;
+}
+
+.home-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 80vh;
+}
+
+.home-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.home-subtitle {
+    font-size: 1.25rem;
+    color: #e0d7f7;
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+}
+
+.start-chatting-btn {
+    background: #6a82fb;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding: 0.9rem 2.5rem;
+    border: none;
+    border-radius: 2rem;
+    box-shadow: 0 4px 16px 0 rgba(79, 140, 255, 0.15);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+.start-chatting-btn:hover {
+    background: #4f2c8c;
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 8px 24px 0 rgba(79, 140, 255, 0.18);
+}
+
+/* Responsive adjustments for homepage */
+@media (max-width: 700px) {
+    .home-title {
+        font-size: 2.1rem;
+    }
+    .home-subtitle {
+        font-size: 1rem;
+        padding: 0 1rem;
+    }
+    .navbar {
+        padding: 0 1rem;
+        height: 56px;
+    }
+    .logo {
+        font-size: 1.3rem;
+    }
+}
+
+/* --- End Homepage & Navbar Styles --- */
+
+/* Center wrapper for omegle.html */
+.center-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #4f2c8c 0%, #6a82fb 100%);
+}
+
+/* Wider and taller chat container for omegle.html */
+body.omegle-page .chat-container, .center-wrapper .chat-container {
+    width: 100%;
+    max-width: 700px;
+    min-height: 600px;
+    height: 70vh;
+    background: #fff;
+    border-radius: 32px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.13);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+@media (max-width: 800px) {
+    .center-wrapper .chat-container {
+        max-width: 98vw;
+        height: 90vh;
+    }
+} 

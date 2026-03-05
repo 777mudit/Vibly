@@ -1,0 +1,217 @@
+/* public/landing.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --purple: #6c34c1;
+    --pink: #d946ef;
+    --text-primary: #ffffff;
+    --text-secondary: #e2e8f0;
+    --button-bg: rgba(255, 255, 255, 0.1);
+    --button-hover-bg: rgba(255, 255, 255, 0.2);
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    color: var(--text-primary);
+    background: linear-gradient(135deg, var(--purple) 0%, var(--pink) 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.landing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    flex-wrap: wrap;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+.logo i {
+    font-size: 28px;
+}
+
+.main-nav {
+    display: flex;
+    gap: 30px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.main-nav a:hover {
+    color: var(--text-primary);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.online-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.online-status .dot {
+    width: 8px;
+    height: 8px;
+    background-color: #28a745;
+    border-radius: 50%;
+}
+
+.login-btn {
+    padding: 10px 20px;
+    background-color: var(--button-bg);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--text-primary);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.login-btn:hover {
+    background-color: var(--button-hover-bg);
+}
+
+/* Hero Section */
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 0;
+    text-align: left;
+    gap: 40px;
+}
+
+.hero-text {
+    max-width: 550px;
+}
+
+.hero-headline {
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0 0 20px;
+}
+
+.hero-headline .highlight {
+    color: #FF1493; /* A light pink to make it pop */
+}
+
+.hero-subheadline {
+    font-size: 18px;
+    color: var(--text-secondary);
+    max-width: 450px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+.start-matching-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 36px;
+    background: linear-gradient(135deg, #8e2de2, #4a00e0); /* Vibrant purple gradient */
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 600;
+    border: none;
+    box-shadow: 0 10px 25px rgba(138, 43, 226, 0.4); /* Purple shadow */
+    transition: all 0.3s ease;
+}
+
+.start-matching-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(138, 43, 226, 0.5);
+    filter: brightness(1.1);
+}
+
+.start-matching-btn:active {
+    transform: scale(0.98);
+    box-shadow: 0 6px 15px rgba(138, 43, 226, 0.3);
+}
+
+
+.hero-image {
+    font-size: 250px; /* Adjust emoji size */
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 0;
+    }
+    .hero-text {
+        max-width: 100%;
+    }
+    .hero-subheadline {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .hero-image {
+        margin-top: 40px;
+        font-size: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .landing-header {
+        justify-content: space-between;
+    }
+    .main-nav {
+        display: none; /* Hide nav links on mobile for simplicity, can be replaced with a hamburger menu later */
+    }
+    .hero-headline {
+        font-size: 48px;
+    }
+    .hero-subheadline {
+        font-size: 16px;
+    }
+    .start-matching-btn {
+        padding: 14px 28px;
+        font-size: 16px;
+    }
+    .logo span {
+        display: none; /* Hide logo text on small screens */
+    }
+} 
